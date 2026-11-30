@@ -114,3 +114,7 @@ Run scans with no custom GitHub Action installation required:
 
 Authenticated developers can download the standalone pre-packaged GitHub Action directly:
 - `GET https://webcompsuite.com/api/developer/packages/github-action`
+
+## License
+
+Commercial software. Copyright (c) 2026 Prozen Technologies OPC Pvt Ltd. All rights reserved. Web Compliance Suite is a product of Prozen Technologies OPC Pvt Ltd. Use is governed by the LICENSE file included with this package and the [Terms of Service](https://webcompsuite.com/terms-of-service).
