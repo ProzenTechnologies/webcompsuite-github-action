@@ -40,6 +40,18 @@ jobs:
           sarif_file: wcs.sarif
 ```
 
+A custom scan of chosen frameworks (`gdpr` no longer includes the cookie checks, so `eprivacy` is listed too):
+```yaml
+      - name: Run Web Compliance Suite Scan (custom frameworks)
+        uses: ProzenTechnologies/webcompsuite-github-action@v1
+        with:
+          url: https://example.com
+          api-url: https://webcompsuite.com
+          api-key: ${{ secrets.WCS_API_KEY }}
+          level: custom
+          frameworks: gdpr,eprivacy,wcag
+```
+
 ### Option 2: Extracted Action (no dependency on the public repository)
 From the Action zip (`/api/developer/packages/github-action` on your workspace's developer page), extracted into your repository:
 ```yaml
@@ -84,7 +96,7 @@ Run scans with no custom GitHub Action installation required:
 | `api-key` | WCS API Key (store securely in GitHub Secrets as `WCS_API_KEY`) | **Yes** | — |
 | `api-url` | Base URL of your WCS backend (e.g. `https://webcompsuite.com`) | **Yes** | — |
 | `level` | Scan level: `quick`, `full`, or `custom` | No | `quick` |
-| `frameworks` | Comma-separated list of compliance framework IDs (used when `level: custom`) | No | `""` |
+| `frameworks` | Comma-separated list of compliance framework IDs (used when `level: custom`), e.g. `gdpr,eprivacy,wcag`. `gdpr` no longer includes the cookie checks, so add `eprivacy`; `ecommerce` is deprecated and expands to its laws. The ids are listed in the API reference and by the MCP `list_frameworks` tool | No | `""` |
 | `project-id` | Optional WCS project ID to associate scan results with | No | `""` |
 | `fail-under` | Fail the job if the score is lower than this threshold (`0`–`100`) | No | `""` |
 | `fail-on` | Fail the job if issues at or above this severity exist: `critical`, `high`, `medium`, `low`, `none` | No | `none` |
