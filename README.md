@@ -71,7 +71,7 @@ Run scans with no custom GitHub Action installation required:
         run: |
           npx @webcompsuite/cli scan https://example.com \
             --api-url https://webcompsuite.com \
-            --key "${{ secrets.WCS_API_KEY }}" \
+            --api-key "${{ secrets.WCS_API_KEY }}" \
             --fail-under 80 \
             --fail-on critical \
             --format sarif \
@@ -92,12 +92,15 @@ Run scans with no custom GitHub Action installation required:
 
 | Input | Description | Required | Default |
 | :--- | :--- | :--- | :--- |
-| `url` | Website URL to scan (must start with `https://` or `http://localhost`) | **Yes** | — |
+| `url` | Website URL to scan (a public address starting with `https://`) | **Yes** | — |
 | `api-key` | WCS API Key (store securely in GitHub Secrets as `WCS_API_KEY`) | **Yes** | — |
 | `api-url` | Base URL of your WCS backend (e.g. `https://webcompsuite.com`) | **Yes** | — |
 | `level` | Scan level: `quick`, `full`, or `custom` | No | `quick` |
 | `frameworks` | Comma-separated list of compliance framework IDs (used when `level: custom`), e.g. `gdpr,eprivacy,wcag`. `gdpr` no longer includes the cookie checks, so add `eprivacy`; `ecommerce` is deprecated and expands to its laws. The ids are listed in the API reference and by the MCP `list_frameworks` tool | No | `""` |
 | `project-id` | Optional WCS project ID to associate scan results with | No | `""` |
+| `authenticated` | `true` scans signed in with the login saved for the project (the project needs one) | No | `false` |
+| `crawl-depth` | How many links deep to follow from the start page (1-10; your plan may lower it) | No | plan default |
+| `crawl-limit` | Most pages to scan (1-500; your plan may lower it) | No | plan default |
 | `fail-under` | Fail the job if the score is lower than this threshold (`0`–`100`) | No | `""` |
 | `fail-on` | Fail the job if issues at or above this severity exist: `critical`, `high`, `medium`, `low`, `none` | No | `none` |
 | `min-coverage` | Fail the job if less than this share (`0`–`100`) of the pages found was scanned. `100` also fails a scan that left any area unchecked | No | `""` |
@@ -106,6 +109,7 @@ Run scans with no custom GitHub Action installation required:
 | `sarif-file` | File path to write SARIF 2.1.0 output (for `upload-sarif@v3`) | No | `""` |
 | `sarif-target` | Target repository file to anchor web findings to in Code Scanning | No | `index.html` |
 | `junit-file` | File path to write JUnit XML results for CI test reporters | No | `""` |
+| `llm-json-detail` | `full` (default) or `compact`. `compact` keeps two examples and shorter code per finding and leaves out scanner details, for a smaller file | No | `full` |
 | `llm-json-file` | File path to write a compact, LLM-ready JSON report for your own AI coding agent | No | `""` |
 | `timeout` | Timeout in seconds to wait for scan completion | No | `900` |
 
